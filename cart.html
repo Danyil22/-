@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошик</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <main class="container">
+        <div class="breadcrumb">Головна › Кошик</div>
+        <h1 class="page-title">Кошик</h1>
+
+        <div class="cart-layout">
+            <div>
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Товар</th>
+                            <th>Ціна</th>
+                            <th>К-сть</th>
+                            <th>Сума</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cartBody"></tbody>
+                </table>
+
+                <br>
+
+                <a class="btn white" href="catalog.html">Продовжити покупки</a>
+                <button class="btn black" onclick="clearCart()">Очистити кошик</button>
+            </div>
+
+            <aside class="summary">
+                <h2>Підсумок</h2>
+
+                <div class="field">
+                    <label>Країна</label>
+                    <select>
+                        <option>Україна</option>
+                        <option>Німеччина</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Промокод</label>
+                    <input placeholder="Введіть код">
+                </div>
+
+                <button class="btn white" onclick="toast('Промокод застосовано')">
+                    Застосувати
+                </button>
+
+                <hr>
+
+                <div class="summary-row">
+                    <b>Товари:</b>
+                    <span id="sum"></span>
+                </div>
+
+                <div class="summary-row">
+                    <b>Доставка:</b>
+                    <span>150 грн</span>
+                </div>
+
+                <div class="summary-row">
+                    <b>Разом:</b>
+                    <span id="total"></span>
+                </div>
+
+                <a class="btn" style="width:100%" href="checkout.html">
+                    Перейти до оформлення
+                </a>
+
+                <a class="btn yellow" style="width:100%" href="checkout.html">
+                    Оплатити
+                </a>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        function showCart() {
+            let cart = getCart();
+            let body = document.getElementById("cartBody");
+            let sum = 0;
+
+            if (cart.length == 0) {
+                body.innerHTML = "<tr><td colspan='5'>Кошик порожній</td></tr>";
+                document.getElementById("sum").textContent = "0 грн";
+                document.getElementById("total").textContent = "0 грн";
+                return;
+            }
+
+            body.innerHTML = cart.map(function (item) {
+                let p = products.find(function (x) {
+                    return x.id == item.id;
+                });
+
+                let subtotal = p.price * item.qty;
+                sum = sum + subtotal;
+
+                return `
+                    <tr>
+                        <td>
+                            <div style="display:flex; gap:15px;">
+                                <div class="cart-img">${photo(p)}</div>
+
+                                <div>
+                                    <b>${p.name}</b><br>
+                                    <small>${p.text}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td><b>${money(p.price)}</b></td>
+
+                        <td>
+                            <input class="qty" type="number" min="1" value="${item.qty}" onchange="changeQty(${p.id}, this.value)">
+                        </td>
+
+                        <td><b>${money(subtotal)}</b></td>
+
+                        <td>
+                            <button class="remove" onclick="removeItem(${p.id})">×</button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+
+            document.getElementById("sum").textContent = money(sum);
+            document.getElementById("total").textContent = money(sum + 150);
+        }
+
+        function changeQty(id, value) {
+            let cart = getCart();
+
+            let item = cart.find(function (x) {
+                return x.id == id;
+            });
+
+            item.qty = Number(value);
+            saveCart(cart);
+            showCart();
+        }
+
+        function removeItem(id) {
+            let cart = getCart().filter(function (x) {
+                return x.id != id;
+            });
+
+            saveCart(cart);
+            showCart();
+        }
+
+        function clearCart() {
+            saveCart([]);
+            showCart();
+        }
+
+        showCart();
+    </script>
+
+    <script>footer()</script>
+</body>
+</html>

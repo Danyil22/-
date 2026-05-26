@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <section class="product-top">
+        <div class="container product-menu">
+            <a href="#" class="active">Про товар</a>
+            <a href="#details">Деталі</a>
+            <a href="#specs">Характеристики</a>
+        </div>
+    </section>
+
+    <section class="product-head">
+        <div class="container product-detail">
+            <div>
+                <div class="breadcrumb">Головна › Каталог › Товар</div>
+                <h1 id="pName"></h1>
+                <p id="pText"></p>
+                <p><b>Артикул:</b> UA-TECH-<span id="pId"></span></p>
+                <p><b>Колір:</b> ⚫ ⚪ 🔵</p>
+                <h2 id="pPrice"></h2>
+
+                <button class="btn" id="buyBtn">Додати в кошик</button>
+                <a class="btn yellow" href="cart.html">Перейти до кошика</a>
+            </div>
+
+            <div class="big-photo" id="pPhoto"></div>
+        </div>
+    </section>
+
+    <section class="dark-banner" id="details">
+        <img src="img/Outplay the Competittion.png" alt="Переваги">
+    </section>
+
+    <section class="support-banner">
+        <img src="img/Component 20.png" alt="Підтримка">
+    </section>
+
+    <section class="features-img" id="specs">
+        <img src="img/Featues.png" alt="Характеристики">
+    </section>
+
+    <script>
+        let id = Number(new URLSearchParams(location.search).get("id")) || 1;
+
+        let p = products.find(function (item) {
+            return item.id == id;
+        });
+
+        if (!p) {
+            p = products[0];
+        }
+
+        document.title = p.name;
+        document.getElementById("pName").textContent = p.name;
+        document.getElementById("pText").textContent = p.text;
+        document.getElementById("pId").textContent = p.id;
+        document.getElementById("pPrice").textContent = money(p.price);
+        document.getElementById("pPhoto").innerHTML = photo(p);
+
+        document.getElementById("buyBtn").onclick = function () {
+            addToCart(p.id);
+        };
+    </script>
+
+    <script>footer()</script>
+</body>
+</html>

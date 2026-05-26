@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформлення</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <main class="container">
+        <div class="breadcrumb">Головна › Кошик › Оформлення</div>
+        <h1 class="page-title">Оформлення</h1>
+
+        <div class="form-layout">
+            <form onsubmit="finish(event)">
+                <h3>Адреса доставки</h3>
+                <div class="field"><label>Email *</label><input required type="email"></div>
+                <div class="field"><label>Імʼя *</label><input required></div>
+                <div class="field"><label>Прізвище *</label><input required></div>
+                <div class="field"><label>Компанія</label><input></div>
+                <div class="field"><label>Вулиця *</label><input required></div>
+                <div class="field"><label>Місто *</label><input required></div>
+                <div class="field"><label>Область *</label><input required></div>
+                <div class="field"><label>Індекс *</label><input required></div>
+                <div class="field"><label>Телефон *</label><input required></div>
+                <label><input type="radio" checked> Стандартна доставка — 150 грн</label><br><br>
+                <label><input type="radio"> Самовивіз — 0 грн</label><br><br>
+                <button class="btn">Далі</button>
+            </form>
+
+            <aside class="summary">
+                <h2>Ваше замовлення</h2>
+                <div id="orderBox"></div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        function showOrder() {
+            let cart = getCart();
+            let sum = 0;
+            let html = "";
+
+            cart.forEach(function (item) {
+                let p = products.find(function (x) {
+                    return x.id == item.id;
+                });
+
+                sum = sum + p.price * item.qty;
+
+                html = html + `
+                    <p>
+                        <b>${p.name}</b><br>
+                        К-сть: ${item.qty} — ${money(p.price * item.qty)}
+                    </p>
+                `;
+            });
+
+            document.getElementById("orderBox").innerHTML =
+                html + "<hr><h3>Разом: " + money(sum + 150) + "</h3>";
+        }
+
+        function finish(event) {
+            event.preventDefault();
+            saveCart([]);
+            alert("Дякуємо! Замовлення оформлено.");
+            location.href = "dashboard.html";
+        }
+
+        showOrder();
+    </script>
+
+    <script>footer()</script>
+</body>
+</html>

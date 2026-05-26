@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакти</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <main class="container">
+        <div class="breadcrumb">Головна › Контакти</div>
+        <h1 class="page-title">Контакти</h1>
+        <p>Напишіть нам, і ми відповімо якнайшвидше.</p>
+
+        <div class="form-layout">
+            <form onsubmit="event.preventDefault(); toast('Повідомлення відправлено')">
+                <div class="field"><label>Ваше імʼя *</label><input required placeholder="Ваше імʼя"></div>
+                <div class="field"><label>Email *</label><input required type="email" placeholder="Email"></div>
+                <div class="field"><label>Телефон</label><input placeholder="Телефон"></div>
+                <div class="field"><label>Повідомлення *</label><textarea required placeholder="Напишіть повідомлення"></textarea></div>
+                <button class="btn">Відправити</button>
+            </form>
+
+            <div class="info-card">
+                <h3>📍 Адреса:</h3>
+                <p>вул. Центральна 12, Київ</p>
+                <h3>☎ Телефон:</h3>
+                <p>(044) 123 45 67</p>
+                <h3>🕘 Ми працюємо:</h3>
+                <p>Пн–Чт: 9:00 – 17:30<br>Пт: 9:00 – 18:00<br>Сб: 11:00 – 15:00</p>
+                <h3>✉ Email:</h3>
+                <p>shop@email.com</p>
+            </div>
+        </div>
+    </main>
+
+    <script>footer()</script>
+</body>
+</html>

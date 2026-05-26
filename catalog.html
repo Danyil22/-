@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <section class="banner catalog-sale-banner"><img src="img/Asus tuf gaming fx505.png" alt="ASUS TUF Gaming FX505"></section>
+
+    <main class="container">
+        <div class="breadcrumb">Головна › Каталог</div>
+        <h1 class="page-title" id="pageTitle">Каталог товарів</h1>
+
+        <div class="catalog-layout">
+            <aside class="filters">
+                <h3>Фільтри</h3>
+                <button class="btn white" onclick="clearFilters()">Очистити</button>
+
+                <div class="filter-block">
+                    <b>Категорія</b>
+                    <div id="catBox"></div>
+                </div>
+
+                <div class="filter-block">
+                    <b>Ціна</b>
+                    <label><input type="radio" name="price" value="0-500"> до 500 грн</label>
+                    <label><input type="radio" name="price" value="500-1000"> 500 – 1 000 грн</label>
+                    <label><input type="radio" name="price" value="1000-2000"> 1 000 – 2 000 грн</label>
+                    <label><input type="radio" name="price" value="2000-5000"> 2 000 – 5 000 грн</label>
+                    <label><input type="radio" name="price" value="5000-10000"> 5 000 – 10 000 грн</label>
+                    <label><input type="radio" name="price" value="10000-15000"> 10 000 – 15 000 грн</label>
+                    <label><input type="radio" name="price" value="15000-20000"> 15 000 – 20 000 грн</label>
+                    <label><input type="radio" name="price" value="20000-30000"> 20 000 – 30 000 грн</label>
+                    <label><input type="radio" name="price" value="30000-40000"> 30 000 – 40 000 грн</label>
+                    <label><input type="radio" name="price" value="40000-60000"> 40 000 – 60 000 грн</label>
+                    <label><input type="radio" name="price" value="60000-999999"> від 60 000 грн</label>
+</div>
+
+                <div class="filter-block">
+                    <b>Колір</b>
+                    <p>⚫ 🔵 🔴</p>
+                </div>
+
+                <button class="btn" onclick="showCatalog()">Застосувати</button>
+            </aside>
+
+            <section>
+                <div class="catalog-top">
+                    <span id="count"></span>
+
+                    <div>
+                        <select id="sort" onchange="showCatalog()">
+                            <option value="normal">Сортування: звичайне</option>
+                            <option value="cheap">Спочатку дешеві</option>
+                            <option value="expensive">Спочатку дорогі</option>
+                        </select>
+
+                        <select id="view" onchange="showCatalog()">
+                            <option value="grid">Плитка</option>
+                            <option value="list">Список</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="catalogBox"></div>
+
+                <div class="pager">
+                    <a>‹</a>
+                    <a class="active">1</a>
+                    <a>2</a>
+                    <a>3</a>
+                    <a>›</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        let params = new URLSearchParams(location.search);
+        let startCat = params.get("cat") || "";
+
+        let cats = [...new Set(products.map(function (p) {
+            return p.cat;
+        }))];
+
+        document.getElementById("catBox").innerHTML = cats.map(function (cat) {
+            let checked = "";
+
+            if (cat == startCat) {
+                checked = "checked";
+                document.getElementById("pageTitle").textContent = cat;
+            }
+
+            return `
+                <label>
+                    <input type="checkbox" class="cat" value="${cat}" ${checked}>
+                    ${cat}
+                </label>
+            `;
+        }).join("");
+
+        document.querySelectorAll(".cat, input[name=price]").forEach(function (item) {
+            item.onchange = showCatalog;
+        });
+
+        function getFilteredProducts() {
+            let arr = [...products];
+            let search = localStorage.getItem("search");
+
+            if (params.get("search") == "1" && search) {
+                arr = arr.filter(function (p) {
+                    return p.name.toLowerCase().includes(search);
+                });
+            }
+
+            let checked = [...document.querySelectorAll(".cat:checked")].map(function (x) {
+                return x.value;
+            });
+
+            if (checked.length > 0) {
+                arr = arr.filter(function (p) {
+                    return checked.includes(p.cat);
+                });
+            }
+
+            let price = document.querySelector("input[name=price]:checked");
+
+            if (price) {
+                let parts = price.value.split("-");
+                let min = Number(parts[0]);
+                let max = Number(parts[1]);
+
+                arr = arr.filter(function (p) {
+                    return p.price >= min && p.price <= max;
+                });
+            }
+
+            let sort = document.getElementById("sort").value;
+
+            if (sort == "cheap") {
+                arr.sort(function (a, b) {
+                    return a.price - b.price;
+                });
+            }
+
+            if (sort == "expensive") {
+                arr.sort(function (a, b) {
+                    return b.price - a.price;
+                });
+            }
+
+            return arr;
+        }
+
+        function showCatalog() {
+            let arr = getFilteredProducts();
+            let view = document.getElementById("view").value;
+            let box = document.getElementById("catalogBox");
+
+            document.getElementById("count").textContent = "Товарів: " + arr.length;
+
+            if (view == "grid") {
+                box.className = "grid";
+                box.innerHTML = arr.map(productCard).join("");
+            } else {
+                box.className = "list";
+
+                box.innerHTML = arr.map(function (p) {
+                    return `
+                        <div class="product-row">
+                            <a class="photo" href="product.html?id=${p.id}">
+                                ${photo(p)}
+                            </a>
+
+                            <div>
+                                <div class="stock">● є в наявності</div>
+                                <h3>${p.name}</h3>
+                                <p>${p.text}</p>
+
+                                <div class="stars">
+                                    ★★★★★ <span class="review-text">Відгуки (4)</span>
+                                </div>
+
+                                <button class="btn" onclick="addToCart(${p.id})">
+                                    В кошик
+                                </button>
+                            </div>
+
+                            <div>
+                                <div class="specs">
+                                    CPU: залежить від моделі<br>
+                                    Порти: USB, HDMI<br>
+                                    Гарантія: 3 роки
+                                </div>
+
+                                <div class="old">${money(p.old)}</div>
+                                <div class="price">${money(p.price)}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+        }
+
+        function clearFilters() {
+            document.querySelectorAll("input").forEach(function (input) {
+                input.checked = false;
+            });
+
+            localStorage.removeItem("search");
+            showCatalog();
+        }
+
+        showCatalog();
+    </script>
+
+    <script>footer()</script>
+</body>
+</html>

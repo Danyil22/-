@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вхід</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <main class="container">
+        <div class="breadcrumb">Головна › Вхід</div>
+        <h1 class="page-title">Вхід покупця</h1>
+
+        <div class="login-grid">
+            <form class="panel" onsubmit="event.preventDefault(); location.href='dashboard.html'">
+                <h2>Зареєстрований покупець</h2>
+                <p>Увійдіть за допомогою email.</p>
+                <div class="field"><label>Email *</label><input required type="email"></div>
+                <div class="field"><label>Пароль *</label><input required type="password"></div>
+                <button class="btn">Увійти</button>
+                <a style="color:#005cff">Забули пароль?</a>
+            </form>
+
+            <div class="panel">
+                <h2>Новий покупець?</h2>
+                <p>Створення акаунта дає переваги:</p>
+                <ul>
+                    <li>швидше оформлення;</li>
+                    <li>збереження адреси;</li>
+                    <li>історія замовлень.</li>
+                </ul>
+                <button class="btn" onclick="location.href='dashboard.html'">Створити акаунт</button>
+            </div>
+        </div>
+    </main>
+
+    <script>footer()</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechnoShop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <script src="js/products.js"></script>
+    <script src="js/main.js"></script>
+    <script>header()</script>
+
+    <section class="hero hero-img">
+        <img src="img/Msi score a bonus gaming monitor.png" alt="Головний банер">
+    </section>
+
+    <main class="container">
+        <div class="title-row">
+            <h2>Нові товари</h2>
+            <a href="catalog.html">Дивитися всі товари</a>
+        </div>
+
+        <div class="grid" id="newProducts"></div>
+
+        <div class="promo-row">
+            <div class="side-card pc">
+                <h2>Збірка ПК</h2>
+                <p>Можна підібрати компʼютер під ігри, школу або роботу.</p>
+                <a href="catalog.html">Дивитися</a>
+            </div>
+
+            <div class="grid" id="pcs"></div>
+        </div>
+
+        <div class="tabs">
+            <b>Ноутбуки</b>
+            <span>ПК</span>
+            <span>Монітори</span>
+            <span>Аксесуари</span>
+        </div>
+
+        <div class="promo-row">
+            <div class="side-card laptop">
+                <h2>Ноутбуки</h2>
+                <p>Для навчання, роботи та ігор.</p>
+            </div>
+
+            <div class="grid" id="laptops"></div>
+        </div>
+
+        <div class="promo-row">
+            <div class="side-card monitor">
+                <h2>Монітори</h2>
+                <p>Full HD, QHD, 144 Гц.</p>
+            </div>
+
+            <div class="grid" id="monitors"></div>
+        </div>
+
+        <div class="brands">
+            <img class="brand-logo" src="img/Roccat.png" alt="Roccat">
+            <img class="brand-logo" src="img/Msi.png" alt="MSI">
+            <img class="brand-logo" src="img/Razer.png" alt="Razer">
+            <img class="brand-logo" src="img/Thermaltake.png" alt="Thermaltake">
+            <img class="brand-logo" src="img/Asata.png" alt="ADATA">
+            <img class="brand-logo" src="img/HP.png" alt="HP">
+            <img class="brand-logo" src="img/Gigabyte.png" alt="Gigabyte">
+        </div>
+
+        <h2></h2>
+
+        <p>.</p></div>
+        </div>
+
+        <div class="review">
+            “Замовлення прийшло швидко. Товар був добре запакований.
+            Магазин відповів на всі питання. Я задоволений покупкою.”
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("newProducts").innerHTML =
+            products.slice(0, 5).map(productCard).join("");
+
+        document.getElementById("pcs").innerHTML =
+            products.filter(function (p) {
+                return p.cat == "Настільні ПК";
+            }).slice(0, 5).map(productCard).join("");
+
+        document.getElementById("laptops").innerHTML =
+            products.filter(function (p) {
+                return p.cat == "Ноутбуки";
+            }).slice(0, 5).map(productCard).join("");
+
+        document.getElementById("monitors").innerHTML =
+            products.filter(function (p) {
+                return p.cat == "Монітори";
+            }).slice(0, 5).map(productCard).join("");
+    </script>
+
+    <script>footer()</script>
+</body>
+</html>
